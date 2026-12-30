@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>애니 퀴즈 챔피언</title>
+
+  <!-- CSS 디자인 파일 연결 -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="game-container">
+
+    <!-- 게임 제목 -->
+    <header class="header">
+      <div class="logo">🎌 ANIME QUIZ</div>
+      <h1>애니 퀴즈 챔피언</h1>
+      <p>최고의 애니메이션 박사에 도전하자!</p>
+    </header>
+
+    <!-- 시작 화면 -->
+    <section id="start-screen" class="screen">
+      <div class="welcome-emoji">🌸 🎮 🌸</div>
+
+      <h2>애니메이션 퀴즈에 도전!</h2>
+
+      <p class="description">
+        일본 애니메이션을 얼마나 알고 있나요?
+        15초 안에 정답을 맞혀 보세요!
+      </p>
+
+      <div class="info-box">
+        <div>📝 총 15문제</div>
+        <div>⏰ 문제당 15초</div>
+        <div>⭐ 정답 하나당 10점</div>
+        <div>🔥 연속 정답 보너스</div>
+      </div>
+
+      <button id="start-button" class="main-button">
+        게임 시작하기 🚀
+      </button>
+
+      <div class="record-preview">
+        🏆 내 최고 기록:
+        <strong id="start-best-score">0점</strong>
+      </div>
+    </section>
+
+    <!-- 퀴즈 화면 -->
+    <section id="quiz-screen" class="screen hidden">
+
+      <!-- 점수와 진행 상황 -->
+      <div class="status-bar">
+        <div class="status-item">
+          <span>문제</span>
+          <strong id="question-number">1 / 15</strong>
+        </div>
+
+        <div class="status-item">
+          <span>점수</span>
+          <strong id="score">0점</strong>
+        </div>
+
+        <div class="status-item">
+          <span>남은 시간</span>
+          <strong id="timer">15초</strong>
+        </div>
+      </div>
+
+      <!-- 진행 막대 -->
+      <div class="progress-track">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+
+      <!-- 연속 정답 표시 -->
+      <div id="combo-box" class="combo-box">
+        🔥 연속 정답 0회
+      </div>
+
+      <!-- 문제 -->
+      <div class="question-box">
+        <div class="question-category" id="category">
+          애니메이션 퀴즈
+        </div>
+
+        <h2 id="question-text">
+          문제를 불러오는 중...
+        </h2>
+      </div>
+
+      <!-- 선택지 -->
+      <div id="answer-buttons" class="answer-buttons">
+
+        <button class="answer-button">① 보기 1</button>
+        <button class="answer-button">② 보기 2</button>
+        <button class="answer-button">③ 보기 3</button>
+        <button class="answer-button">④ 보기 4</button>
+
+      </div>
+
+      <!-- 정답 결과 -->
+      <div id="feedback" class="feedback" aria-live="polite"></div>
+
+      <!-- 다음 문제 버튼 -->
+      <button id="next-button" class="main-button hidden">
+        다음 문제 ➜
+      </button>
+
+    </section>
+
+    <!-- 게임 결과 화면 -->
+    <section id="result-screen" class="screen hidden">
+
+      <div class="result-emoji">🏆</div>
+
+      <h2>퀴즈 종료!</h2>
+
+      <p id="result-message">정말 잘했어요!</p>
+
+      <div class="final-score-box">
+        <span>나의 최종 점수</span>
+        <strong id="final-score">0점</strong>
+      </div>
+
+      <div class="result-details">
+        <div>
+          <span>정답 개수</span>
+          <strong id="correct-count">0개</strong>
+        </div>
+
+        <div>
+          <span>최고 점수</span>
+          <strong id="best-score">0점</strong>
+        </div>
+      </div>
+
+      <p id="new-record" class="new-record hidden">
+        🎉 새로운 최고 기록 달성!
+      </p>
+
+      <button id="restart-button" class="main-button">
+        다시 도전하기 🔄
+      </button>
+
+    </section>
+
+    <!-- 기록 저장 화면 -->
+    <section class="record-section">
+      <h2>🏅 나의 게임 기록</h2>
+
+      <p class="record-description">
+        이 기기에 저장된 최근 게임 기록이야.
+      </p>
+
+      <div id="record-list" class="record-list">
+        <p class="empty-record">아직 기록이 없어요!</p>
+      </div>
+
+      <button id="clear-record-button" class="clear-button">
+        기록 초기화
+      </button>
+    </section>
+
+    <!-- 안내 -->
+    <footer>
+      <p>🎀 친구들과 함께 즐기는 애니메이션 퀴즈 🎀</p>
+      <p>기록은 이 기기의 브라우저에만 저장돼요.</p>
+    </footer>
+
+  </div>
+
+  <!-- JavaScript 기능 파일 연결 -->
+  <script src="script.js"></script>
+
+</body>
+</html>
