@@ -1,0 +1,431 @@
+
+/* 모든 요소의 크기 계산을 편하게 만들기 */
+* {
+  box-sizing: border-box;
+}
+
+/* 전체 페이지 */
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, "Malgun Gothic", sans-serif;
+  background: linear-gradient(135deg, #eef2ff, #fdf2f8);
+  color: #26324b;
+  min-height: 100vh;
+}
+
+/* 게임 전체 상자 */
+.game-container {
+  width: 100%;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+/* 제목 부분 */
+.header {
+  text-align: center;
+  padding: 25px 10px;
+}
+
+.logo {
+  display: inline-block;
+  background: #e0e7ff;
+  color: #4f46e5;
+  padding: 8px 18px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.header h1 {
+  font-size: 34px;
+  margin: 15px 0 8px;
+  color: #4338ca;
+}
+
+.header p {
+  color: #64748b;
+  margin: 0;
+}
+
+/* 화면을 담는 상자 */
+.screen {
+  background: white;
+  border-radius: 22px;
+  padding: 28px;
+  box-shadow: 0 10px 35px rgba(79, 70, 229, 0.10);
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+/* 숨겨야 하는 요소 */
+.hidden {
+  display: none !important;
+}
+
+/* 시작 화면 */
+.welcome-emoji {
+  font-size: 55px;
+  margin: 10px;
+}
+
+.screen h2 {
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.description {
+  color: #64748b;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+/* 게임 규칙 상자 */
+.info-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  background: #f8fafc;
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 25px;
+}
+
+.info-box div {
+  background: white;
+  padding: 13px 5px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* 큰 버튼 */
+.main-button {
+  width: 100%;
+  border: none;
+  border-radius: 14px;
+  background: #6366f1;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  padding: 17px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.main-button:hover {
+  background: #4f46e5;
+  transform: translateY(-2px);
+}
+
+.main-button:active {
+  transform: scale(0.98);
+}
+
+/* 시작 화면 최고 기록 */
+.record-preview {
+  margin-top: 20px;
+  color: #64748b;
+}
+
+/* 점수와 시간 */
+.status-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.status-item {
+  background: #f1f5f9;
+  border-radius: 12px;
+  padding: 12px 5px;
+}
+
+.status-item span {
+  display: block;
+  font-size: 12px;
+  color: #64748b;
+  margin-bottom: 5px;
+}
+
+.status-item strong {
+  font-size: 17px;
+  color: #4338ca;
+}
+
+/* 시간 막대 */
+.progress-track {
+  width: 100%;
+  height: 9px;
+  background: #e2e8f0;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 100%;
+  background: #22c55e;
+  border-radius: 20px;
+  transition: width 0.3s linear, background 0.3s;
+}
+
+/* 연속 정답 */
+.combo-box {
+  display: inline-block;
+  background: #fff7ed;
+  color: #ea580c;
+  padding: 10px 18px;
+  border-radius: 30px;
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+/* 문제 상자 */
+.question-box {
+  background: #eef2ff;
+  border-radius: 18px;
+  padding: 25px 15px;
+  margin-bottom: 20px;
+}
+
+.question-category {
+  display: inline-block;
+  color: #6366f1;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.question-box h2 {
+  font-size: 21px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* 정답 버튼 */
+.answer-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.answer-button {
+  min-height: 65px;
+  border: 2px solid #e2e8f0;
+  background: white;
+  border-radius: 13px;
+  padding: 12px;
+  font-size: 15px;
+  font-weight: bold;
+  color: #334155;
+  cursor: pointer;
+  transition: 0.2s;
+  overflow-wrap: anywhere;
+}
+
+.answer-button:hover:not(:disabled) {
+  border-color: #818cf8;
+  background: #eef2ff;
+}
+
+.answer-button:disabled {
+  cursor: default;
+  opacity: 0.9;
+}
+
+.answer-button.correct {
+  background: #dcfce7;
+  border-color: #22c55e;
+  color: #166534;
+}
+
+.answer-button.wrong {
+  background: #fee2e2;
+  border-color: #ef4444;
+  color: #991b1b;
+}
+
+/* 정답 설명 */
+.feedback {
+  min-height: 55px;
+  margin: 18px 0 5px;
+  font-weight: bold;
+  line-height: 1.6;
+  color: #475569;
+}
+
+.feedback.good {
+  color: #16a34a;
+}
+
+.feedback.bad {
+  color: #dc2626;
+}
+
+/* 결과 화면 */
+.result-emoji {
+  font-size: 65px;
+  margin: 10px;
+}
+
+.final-score-box {
+  background: #eef2ff;
+  border-radius: 18px;
+  padding: 25px;
+  margin: 25px 0 15px;
+}
+
+.final-score-box span {
+  display: block;
+  color: #64748b;
+  margin-bottom: 10px;
+}
+
+.final-score-box strong {
+  font-size: 42px;
+  color: #4f46e5;
+}
+
+.result-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.result-details div {
+  background: #f8fafc;
+  border-radius: 12px;
+  padding: 16px 5px;
+}
+
+.result-details span {
+  display: block;
+  font-size: 13px;
+  color: #64748b;
+  margin-bottom: 8px;
+}
+
+.result-details strong {
+  font-size: 20px;
+  color: #334155;
+}
+
+.new-record {
+  color: #ea580c;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+/* 기록 부분 */
+.record-section {
+  background: white;
+  border-radius: 20px;
+  padding: 23px;
+  box-shadow: 0 8px 25px rgba(79, 70, 229, 0.07);
+  text-align: center;
+}
+
+.record-section h2 {
+  font-size: 20px;
+}
+
+.record-description {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.record-list {
+  margin: 18px 0;
+}
+
+.record-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 13px;
+  margin-bottom: 8px;
+  background: #f8fafc;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.record-item strong {
+  color: #4f46e5;
+}
+
+.empty-record {
+  color: #94a3b8;
+  padding: 15px;
+}
+
+/* 기록 삭제 버튼 */
+.clear-button {
+  border: 1px solid #cbd5e1;
+  color: #64748b;
+  background: white;
+  border-radius: 10px;
+  padding: 12px 20px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.clear-button:hover {
+  background: #f1f5f9;
+}
+
+/* 아래쪽 안내 */
+footer {
+  text-align: center;
+  color: #94a3b8;
+  font-size: 12px;
+  line-height: 1.8;
+  padding: 15px 0;
+}
+
+/* 스마트폰 화면에 맞게 조정 */
+@media (max-width: 480px) {
+  body {
+    padding: 12px;
+  }
+
+  .header h1 {
+    font-size: 27px;
+  }
+
+  .screen {
+    padding: 18px;
+  }
+
+  .screen h2 {
+    font-size: 21px;
+  }
+
+  .question-box h2 {
+    font-size: 18px;
+  }
+
+  .answer-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .answer-button {
+    min-height: 58px;
+    font-size: 16px;
+  }
+
+  .status-item strong {
+    font-size: 15px;
+  }
+
+  .info-box {
+    gap: 8px;
+    padding: 12px;
+  }
+}
